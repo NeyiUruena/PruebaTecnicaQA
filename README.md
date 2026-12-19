@@ -15,7 +15,7 @@ PruebaTecnicaQA/
 ├── API/             Colección y ambiente de Postman
 ├── Documentacion/   Estrategia, casos de prueba, hallazgos (Excel), evidencias de UI,
 │                    análisis de rendimiento, conclusiones y notas
-├── Performance/     Plan de JMeter (.jmx), resultados (.jtl) y reporte HTML
+├── Performance/     Plan de JMeter (.jmx), resultados (.jtl), log y reporte HTML (reporte.zip)
 ├── Pipeline/        Nota: no implementado en esta entrega
 ├── Reportes/        Reporte de hallazgos y evidencias de API y rendimiento (Word y PDF)
 ├── UI/              Nota: casos ejecutados de forma manual
@@ -27,12 +27,12 @@ PruebaTecnicaQA/
 | Documento | Contenido |
 |---|---|
 | `Documentacion/Estrategia de pruebas` (Word y PDF) | Objetivo, alcance, matriz de riesgos, priorización, herramientas y criterios de entrada y salida |
-| `Documentacion/Set de pruebas CEIBA.xlsx` | Casos positivos, negativos y de borde, con priorización y resultados de ejecución |
-| `Documentacion/Reporte de hallazgos CEIBA.xlsx` | Seguimiento de los 7 hallazgos con severidad, evidencia y log |
-| `Documentacion/Evidencias ejecucion manual UI.docx` | Ejecución manual de los 8 casos de UI con capturas de pantalla |
-| `Documentacion/04-analisis-de-rendimiento.docx` | Configuración, métricas, comportamiento del servicio y conclusión |
-| `Documentacion/05-feedback-y-conclusiones.docx` | Respuestas a las preguntas de feedback y lecciones aprendidas |
-| `Documentacion/NOTAS.docx` | Alcance entregado, componentes no entregados y situaciones encontradas |
+| `Documentacion/Set de pruebas_CEIBA.xlsx` | Casos positivos, negativos y de borde, con priorización y resultados de ejecución |
+| `Documentacion/Reporte de hallazgos_CEIBA.xlsx` | Seguimiento de los 7 hallazgos con severidad, evidencia y log |
+| `Documentacion/Evidencias ejecucion manual UI` (Word y PDF) | Ejecución manual de los 8 casos de UI con capturas de pantalla |
+| `Documentacion/Analisis de rendimiento.docx` | Configuración, métricas, comportamiento del servicio y conclusión de la prueba de carga |
+| `Documentacion/Analisisy Feedback` (Word y PDF) | Respuestas a las preguntas de feedback y lecciones aprendidas |
+| `Documentacion/NotasAclaratorias` (Word y PDF) | Alcance entregado, componentes no entregados y situaciones encontradas |
 
 ## Reportes y evidencias
 
@@ -75,16 +75,19 @@ PruebaTecnicaQA/
 
 Configuración: 10 usuarios virtuales, ramp-up de 30 segundos y duración de 2 minutos sobre `GET /booking`.
 
+**Para ver el reporte ya generado:** descargar `Performance/reporte.zip`, descomprimirlo y abrir `index.html` en el navegador (tabla **Statistics**).
+
+**Para ejecutar la prueba de nuevo:**
+
 1. Abrir `https://restful-booker.herokuapp.com/booking` en el navegador para activar el servidor (warm-up).
 2. Abrir una consola (CMD) en la carpeta `Performance/`.
-3. Eliminar la carpeta `reporte` si existe de una ejecución anterior.
-4. Ejecutar (ajustando la ruta de JMeter):
+3. Ejecutar (ajustando la ruta de JMeter):
 
 ```
 <ruta-de-jmeter>\bin\jmeter.bat -n -t CargaGETBooking.jmx -l resultados.jtl -e -o reporte
 ```
 
-5. Abrir `Performance/reporte/index.html` en el navegador y revisar la tabla **Statistics**.
+4. Abrir `Performance/reporte/index.html` en el navegador y revisar la tabla **Statistics**.
 
 | Parámetro | Significado |
 |---|---|
@@ -130,7 +133,7 @@ Configuración: 10 usuarios virtuales, ramp-up de 30 segundos y duración de 2 m
 3. **Limpieza de datos:** el flujo CRUD elimina la reserva que crea.
 4. **Warm-up antes de medir:** el servidor gratuito se suspende cuando no se usa, y la primera respuesta lenta distorsionaría las métricas.
 5. **JMeter en modo consola:** es la forma recomendada para pruebas de carga y evitó errores de compatibilidad de la interfaz gráfica con Java 27.
-6. **UI manual:** los 8 casos de UI se ejecutaron de forma manual, con evidencia, y con la página en su idioma original (la traducción automática del navegador rompía el checkout). La automatización queda como mejora (ver `Documentacion/NOTAS.docx`).
+6. **UI manual:** los 8 casos de UI se ejecutaron de forma manual, con evidencia, y con la página en su idioma original (la traducción automática del navegador rompía el checkout). La automatización queda como mejora (ver `Documentacion/NotasAclaratorias.docx`).
 
 ## Componentes no incluidos en esta entrega
 
