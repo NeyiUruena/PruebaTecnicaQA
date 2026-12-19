@@ -1,6 +1,6 @@
 # UI – SauceDemo
 
-Los casos de UI se **ejecutaron de forma manual** en Google Chrome, con la página en su idioma original. Las capturas de cada caso están en `Documentacion/Evidencias ejecucion manual UI.docx` y los resultados en `Documentacion/Set de pruebas CEIBA.xlsx`, hoja **UI**.
+Los casos de UI se **ejecutaron de forma manual** en Google Chrome, con la página en su idioma original. Las capturas de cada caso están en `Documentacion/Evidencias ejecucion manual UI` (Word y PDF) y los resultados en `Documentacion/Set de pruebas_CEIBA.xlsx`, hoja **UI**.
 
 | Caso | Escenario | Estado | Hallazgo |
 |---|---|---|---|
